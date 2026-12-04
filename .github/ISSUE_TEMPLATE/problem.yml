@@ -1,0 +1,36 @@
+name: Report a problem
+description: Get help with installation, connectivity, desktop windows or app handoff.
+title: "[Problem] "
+body:
+  - type: input
+    id: release
+    attributes:
+      label: Edakes release tag
+      placeholder: e.g. v1.0.0-b26
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Phone model, Android version or ROM, and Windows version
+      placeholder: e.g. Redmi Note 7 Pro, PixelOS Android 17, Windows 11 x64
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options:
+        - Wired USB
+        - Phone hotspot
+        - Both
+        - Before connection
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened?
+      description: Include the steps you took, what you expected and the last step that worked. Remove private information from screenshots or log excerpts.
+    validations:
+      required: true

@@ -1,38 +1,45 @@
-# Edakes Desktop App
+# Edakes
 
-Edakes turns an Android phone into a full Android desktop workspace on Windows 11 — wired over USB or wirelessly over the phone's own hotspot — with nothing installed on the phone.
+**Experience your phone as a desktop on your Windows PC.**
 
-## Key Properties
-- **Offline & direct:** Communicates strictly between your PC and phone over USB or the phone's hotspot. No router, no account, no cloud relay, no telemetry, and no update checker.
-- **Native desktop continuation:** Apps already open on your phone move onto the Windows desktop window on launch and return to your phone when closed.
-- **Transparent open-source engine:** Built on `scrcpy` v5.0.1 by Genymobile (Apache 2.0) with two small public patches to `scrcpy-server`. Unofficial; not affiliated with Google or Genymobile.
-- **Tested hardware:** Tested on Windows 11, Android 17, Redmi Note 7 Pro. Other phones and older Android/Windows versions are untested.
+Open an app on your phone. Sit down at your PC and pick up on the same screen, right where you left off. Open a second app beside it. Give one window a little more room. Type with your keyboard. Your phone is running the whole thing.
 
-## Architecture
-- **Frontend (`src/`):** React + TypeScript + Vite + Tailwind CSS v4 with bundled `@fontsource/figtree` and `lucide-react` icons. In browser previews without Tauri (`window.__TAURI_INTERNALS__` absent), a local mock bridge plus a dev-only scenario switcher (`import.meta.env.DEV`) simulate all states.
-- **Backend (`src-tauri/`):** Thin, strictly typed Tauri v2 Rust wrapper. Validates serials, IPv4 addresses, and display parameters, spawns `adb.exe` / `scrcpy.exe` with `CREATE_NO_WINDOW` and argument arrays (never shell strings), streams FPS telemetry, manages the system tray (`TrayIconBuilder`), and keeps rotating logs (`5 x 1 MB` in `%LOCALAPPDATA%\Edakes\logs`).
-- **Command-line scripts (`src-tauri/scripts/`):** Bundles the unmodified `1-Wireless-Setup-Once.bat`, `2-Start-Wired.bat`, `3-Start-Wireless.bat`, and `README.txt` for users who prefer batch scripts or portable extraction.
+**[Download for Windows 11 · x64](https://github.com/ommprakashswain/edakes-releases/releases/latest/download/Edakes-Android-Desktop.exe)** · [First-time setup](docs/getting-started.md) · [All downloads](https://github.com/ommprakashswain/edakes-releases/releases/latest)
 
-## Privacy, Security & WebView2 Note
-- Strict local-only Content Security Policy (`default-src 'self'; connect-src ipc: http://ipc.localhost`).
-- Edakes itself makes **zero** network requests and links no HTTP client or updater crate.
-- **System WebView2 note:** Edakes uses Microsoft Edge WebView2 (provided by Windows) for rendering the UI. Microsoft's Windows WebView2 Runtime manages its own OS-level updates independently of Edakes.
+[![License: Closed source](https://img.shields.io/badge/License-Closed%20source-5143A4)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/ommprakashswain/edakes-releases?display_name=tag&label=Release&color=31576B)](https://github.com/ommprakashswain/edakes-releases/releases/latest)
 
-## Building in GitHub Actions
-1. Confirm `ENGINE_URL` and `ENGINE_SHA256` in `.github/workflows/build-edakes.yml` match your public scrcpy-based engine zip release.
-2. Push to the private repository.
-3. Open **GitHub → Actions → Build Edakes (Windows installer) → Run workflow**.
-4. Download `Edakes-Setup-<version>.exe` and `Edakes-Portable-<version>-win-x64.zip` from workflow **Artifacts** or the draft **GitHub Release**.
+![ChatGPT, Chrome and Google Play in overlapping Android windows, with the Windows taskbar visible below the Android dock.](assets/desktop.webp)
 
-## Local Development (AI Studio / Browser Preview)
-```bash
-npm install
-npm run dev
-```
+*Three Android apps running on a Redmi Note 7 Pro, shown inside Edakes on Windows 11.* [Watch the desktop in motion](docs/demo.md)
 
-## Local Windows Desktop Build
-Requires Windows 11, Rust (`stable-x86_64-pc-windows-msvc`), and the bundled engine binaries placed under `src-tauri/engine/`.
-```bash
-npm run icons
-npx tauri build
-```
+## What makes it a desktop?
+
+An emulator runs another copy of Android. Screen mirroring repeats what’s on the handset. Edakes uses Android Debug Bridge (ADB) to open your phone’s **built-in desktop** on a separate display. The scrcpy engine streams that display to your PC and sends your keyboard and mouse input back to the phone.
+
+| What you can do | Try it |
+| --- | --- |
+| **Work in multiple windows** | Open two Android apps side by side. Drag a window by its title bar and resize it to fit your work. |
+| **Continue on the same screen** | Leave a supported app open on your phone, then start the desktop. Continue in that app with its place and state intact. Close the desktop session to return to the phone. |
+| **Use your PC controls** | Click into an Android app, scroll with your mouse and type with your physical keyboard. |
+| **Keep using your phone** | Leave one app on the PC and open a different app on the handset. |
+| **Connect over USB or hotspot** | Start with a USB data cable. After wireless setup, connect your PC to the phone’s own hotspot. The desktop session works without internet access. |
+
+| Open your app drawer | Put two apps side by side |
+| :---: | :---: |
+| [![Android app drawer inside the Edakes desktop](assets/app-drawer.webp)](assets/app-drawer.webp) | [![ChatGPT and Google Play arranged side by side on Windows](assets/side-by-side.webp)](assets/side-by-side.webp) |
+
+## Get started
+
+1. Install Edakes on your Windows PC. Your phone needs no companion app.
+2. Enable **USB debugging** on the phone. Connect it with a USB data cable, unlock it, and approve the Android authorization prompt for your PC.
+3. Start a wired desktop session in Edakes. Open the app drawer and launch a second app to try the desktop for yourself.
+
+**Tested configuration:** Windows 11 x64, Redmi Note 7 Pro, Android 17. Desktop behavior and app continuity depend on the phone’s Android build and the app. [Setup and wireless instructions](docs/getting-started.md) · [Device compatibility](docs/compatibility.md)
+
+## Downloads and help
+
+- **Portable edition and checksums** — Open the [latest release](https://github.com/ommprakashswain/edakes-releases/releases/latest) for the Windows x64 portable ZIP and `SHA256SUMS.txt`.
+- **Connection or window problem?** Start with [troubleshooting](docs/troubleshooting.md) or [report a problem](https://github.com/ommprakashswain/edakes-releases/issues/new?template=problem.yml).
+- **Tried another phone?** [Share your device test](https://github.com/ommprakashswain/edakes-releases/issues/new?template=device-test.yml) so others can check their setup before downloading.
+
+Edakes is a closed-source Windows application by **Omm Prakash Swain**. This repository hosts official builds, documentation and support. [Product website](https://edakes.ainot.site/) · [License](LICENSE) · [Third-party notices and engine patches](THIRD_PARTY_NOTICES.md)

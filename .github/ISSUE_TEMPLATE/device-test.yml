@@ -1,0 +1,35 @@
+name: Share a device test
+description: Help another Edakes user check their phone and Windows setup.
+title: "[Device test] "
+body:
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model, Android version and ROM
+      placeholder: e.g. Redmi Note 7 Pro, Android 17, PixelOS
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Windows version, architecture and Edakes release tag
+      placeholder: e.g. Windows 11 x64, v1.0.0-b26
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection tested
+      options:
+        - Wired USB
+        - Phone hotspot
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: What worked and what happened?
+      description: Tell us whether the desktop opened, which apps you tried to resize, and whether the same app screen continued on the other display. Separate USB and hotspot results if you tested both.
+    validations:
+      required: true
