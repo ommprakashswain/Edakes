@@ -1,6 +1,6 @@
 # Device compatibility
 
-The Windows package targets **x64**. The phone supplies the desktop environment, so the Android build, device and individual app all affect the result.
+**Edakes desktop mode requires Android 15 or newer and a phone build with compatible desktop support.** The Windows package targets **Windows 11 x64**. The phone supplies the desktop environment, so the Android build, device and individual app all affect the result.
 
 | Phone | Android build | PC | Result |
 | --- | --- | --- | --- |

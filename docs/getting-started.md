@@ -1,6 +1,6 @@
 # Your first Android desktop
 
-Start with a **Windows 11 x64 PC**, a compatible Android phone and a **USB data cable**. The configuration tested by the project is listed in [device compatibility](compatibility.md).
+Start with a **Windows 11 x64 PC**, an **Android 15 or newer** phone with compatible desktop support and a **USB data cable**. The configuration tested by the project is listed in [device compatibility](compatibility.md).
 
 ## First connection over USB
 
