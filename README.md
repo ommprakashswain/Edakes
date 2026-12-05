@@ -3,7 +3,7 @@
 <p align="center"><strong>Experience your phone as a desktop on your Windows PC.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/ommprakashswain/edakes-releases/releases/latest/download/Edakes-Android-Desktop.exe"><img src="assets/download-windows.png" alt="Download Edakes for Windows 11 x64" width="440"></a>
+  <a href="https://github.com/ommprakashswain/Edakes/releases/download/v1.0.0-b26/Edakes-Android-Desktop.exe"><img src="assets/download-windows.png" alt="Download Edakes for Windows 11 x64" width="440"></a>
 </p>
 
 <p align="center"><strong>Desktop mode requires Android 15 or newer.</strong><br>Windows 11 x64 · USB or your phone’s hotspot</p>
